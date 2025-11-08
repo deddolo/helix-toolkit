@@ -248,6 +248,9 @@ public class BorderNode2D : ContentNode2D
             var childAvail = new Vector2(Math.Max(0, availableSize.X - margin.X), Math.Max(0, availableSize.Y - margin.Y));
 
             var size = base.MeasureOverride(childAvail);
+            size.X += margin.X;
+            size.Y += margin.Y;
+            
             if (Width != float.PositiveInfinity && Height != float.PositiveInfinity)
             {
                 return availableSize;
